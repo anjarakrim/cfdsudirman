@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Penilaian Keindahan Jalur Lari CFD Sudirman–Thamrin</title>
+<style>
+  body { font-family: Arial, sans-serif; background:#F7F6F1; color:#13305E; margin:0; padding:40px 24px; text-align:center; }
+  h1 { font-size:22px; margin:0 0 12px; }
+  p { font-size:17px; color:#3F4A5C; line-height:1.5; }
+  a.btn { display:inline-block; margin-top:20px; background:#13305E; color:#FBFBF8; text-decoration:none;
+          font-size:19px; font-weight:bold; padding:14px 32px; border-radius:8px; }
+</style>
+</head>
+<body>
+<h1>Penilaian Keindahan Jalur Lari CFD Sudirman–Thamrin</h1>
+<p>Membuka survei…</p>
+<a class="btn" id="go" href="#">Mulai survei</a>
+<p style="font-size:14px;margin-top:28px">Kalau survei tidak terbuka, ketuk tombol di atas.</p>
+<script>
+  // 6 forms: 3 photo sets (A, B, C) x 2 photo orders. Each visitor gets one at random.
+  var FORMS = {
+    A1: "1lQWxSo5ZcoenH3c8DYuIUZyj7F1mJW8WwNA04vxiJIA",
+    A2: "1MfTdOWOcn9KP3qauuL1BSX9w3YhXRDdMIBLfBTUDMp0",
+    B1: "1nRNP0pNxteAaQGCq-F6XWVbnDh0CoK1EHCmC8ebaQCI",
+    B2: "1Mp6nniUO4myaOlpbBjpWNYebf75bhwewQvoMkWlSVUI",
+    C1: "11uTsz_fz-4lOu7rosTB_mnUxJodGxg-zvWPAGHWCNg8",
+    C2: "1s-8Zw_G5huOCxoPig-VSxUiSBJb6FkkgHAmF3puw8xU"
+  };
+  var keys = Object.keys(FORMS);
+  var key = null;
+  // Same phone, same form: someone who reopens the link is not sent to a second set.
+  try { key = localStorage.getItem("sbe_form"); } catch (e) {}
+  if (!key || !FORMS[key]) {
+    key = keys[Math.floor(Math.random() * keys.length)];
+    try { localStorage.setItem("sbe_form", key); } catch (e) {}
+  }
+  var url = "https://docs.google.com/forms/d/" + FORMS[key] + "/viewform";
+  document.getElementById("go").href = url;
+  window.location.replace(url);
+</script>
+</body>
+</html>
